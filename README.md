@@ -128,6 +128,6 @@ Observations found while testing. Each finding includes the expected and actual 
 
 ## Author
 
-**[Your Name]**
-- LinkedIn: [linkedin.com/in/your-profile](https://linkedin.com/in/your-profile)
-- GitHub: [@your-username](https://github.com/your-username)
+**Esteric Indrawan**
+- LinkedIn: https://www.linkedin.com/in/esteric-indrawan-the/
+- GitHub: https://github.com/ricndraaa
