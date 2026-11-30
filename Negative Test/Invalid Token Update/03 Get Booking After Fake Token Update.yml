@@ -21,8 +21,7 @@ runtime:
 
         test("firstname tidak berubah", function(){
           const body = res.getBody();
-          expect(body.firstname).to.equal("Hacker");
-          //bru.getVar("originalFirstname")
+          expect(body.firstname).to.equal(bru.getVar("originalFirstname"));
         });
 
         test("totalprice tidak berubah", function(){
