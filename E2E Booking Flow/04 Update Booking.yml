@@ -18,7 +18,7 @@ http:
     data: |-
       {
         "firstname": "{{updatedFirstname}}",
-        "lastname": "{{lastname}}",
+        "lastname": "{{updatedLastname}}",
         "totalprice": 500,
         "depositpaid":false,
         "bookingdates":{
@@ -32,7 +32,9 @@ http:
 runtime:
   scripts:
     - type: before-request
-      code: bru.setVar("updatedFirstname","Updated"+Date.now());
+      code: |-
+        bru.setVar("updatedFirstname","Updated"+Date.now());
+        bru.setVar("updatedLastname","Updated"+Date.now());
     - type: after-response
       code: |-
         test("status code harus 200", function (){
@@ -42,6 +44,7 @@ runtime:
         test("data berubah sesuai update", function(){
           const body = res.getBody();
           expect(body.firstname).to.equal(bru.getVar("updatedFirstname"));
+          expect(body.lastname).to.equal(bru.getVar("updatedLastname"));
           expect(body.totalprice).to.equal(500);
           expect(body.depositpaid).to.equal(false);
           expect(body.additionalneeds).to.equal("Dinner");

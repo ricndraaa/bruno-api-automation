@@ -1,0 +1,62 @@
+info:
+  name: 04b Partial Update
+  type: http
+  seq: 5
+
+http:
+  method: PATCH
+  url: "{{baseURL}}/booking/{{bookingId}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Accept
+      value: application/json
+    - name: Cookie
+      value: token={{token}}
+  body:
+    type: json
+    data: |-
+      {
+        "firstname": "{{patchedFirstname}}",
+        "lastname": "{{patchedLastname}}"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        bru.setVar("patchedFirstname","patchedPartial"+Date.now());
+        bru.setVar("patchedLastname","patchedPartial"+Date.now());
+    - type: tests
+      code: |-
+        test("status code harus 200", function(){
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("data berubah setelah partial update", function(){
+          const body = res.getBody();
+          expect(body.firstname).to.equal(bru.getVar("patchedFirstname"));
+          expect(body.lastname).to.equal(bru.getVar("patchedLastname"));
+        });
+
+        test("data tidak berubah setelah partial update", function(){
+          const body = res.getBody();
+          expect(body.totalprice).to.equal(500);
+          expect(body.depositpaid).to.equal(false);
+          expect(body.additionalneeds).to.equal("Dinner");
+        });
+
+        test("field tetap ada setelah partial update", function(){
+          const body = res.getBody();
+          expect(body).to.include.all.keys("firstname","lastname","totalprice","depositpaid","bookingdates","additionalneeds");
+          expect(body).to.have.nested.property("bookingdates.checkin");
+          expect(body).to.have.nested.property("bookingdates.checkout");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
