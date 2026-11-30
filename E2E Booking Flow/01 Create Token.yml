@@ -1,0 +1,43 @@
+info:
+  name: 01 Create Token
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseURL}}/auth"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "username": "admin",
+        "password": "password123"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const token = res.getBody().token;
+        bru.setVar("token",token);
+
+        test("status code harus 200", function(){
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("token ada dan berupa string", function(){
+          const body = res.getBody();
+          expect(body).to.have.property("token");
+          expect(body.token).to.be.a("string").and.not.be.empty;
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,7 @@
+info:
+  name: E2E Booking Flow
+  type: folder
+  seq: 4
+
+request:
+  auth: inherit

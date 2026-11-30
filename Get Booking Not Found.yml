@@ -1,0 +1,27 @@
+info:
+  name: Get Booking Not Found
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{baseURL}}/booking/9999999"
+  headers:
+    - name: Accept
+      value: application/json
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status code harus 404", function () {
+          expect(res.getStatus()).to.equal(404);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

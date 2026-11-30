@@ -1,0 +1,36 @@
+info:
+  name: Get All Bookings
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseURL}}/booking"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("respon berupa array dan tidak kosong", function(){
+          const list = res.getBody();
+          expect(list).to.be.an("array");
+          expect(list.length).to.be.above(0);
+        });
+
+        test("item pertama punya property bookingid dan merupakan angka", function () {
+          const first = res.getBody()[0];
+          expect(first).to.have.property("bookingid");
+          expect(first.bookingid).to.be.a("number");
+        });
+
+        test("response time dibawah 2 detik", function(){
+          expect(res.getResponseTime()).to.be.below(2000);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,27 @@
+info:
+  name: 05 Delete Booking
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{baseURL}}/booking/{{bookingId}}"
+  headers:
+    - name: Cookie
+      value: token={{token}}
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        test("status code harus 201", function(){
+          expect(res.getStatus()).to.equal(201);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

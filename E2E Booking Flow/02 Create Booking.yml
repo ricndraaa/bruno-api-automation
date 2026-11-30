@@ -1,0 +1,63 @@
+info:
+  name: 02 Create Booking
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseURL}}/booking"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Accept
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "firstname": "{{firstname}}",
+        "lastname": "{{lastname}}",
+        "totalprice": {{totalprice}},
+        "depositpaid": true,
+        "bookingdates": {
+          "checkin": "2026-12-01",
+          "checkout": "2026-12-05",
+        },
+        "additionalneeds": "Breakfast"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        const suffix = Date.now();
+        bru.setVar("firstname", "Tester"+suffix);
+        bru.setVar("lastname", "Bruno");
+        bru.setVar("totalprice",Math.floor(Math.random()*900)+100);
+    - type: after-response
+      code: |-
+        bru.setVar("bookingId",res.getBody().bookingid);
+
+        test("status code harus 200", function (){
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("response berisi bookingid berupa angka", function () {
+          expect(res.getBody().bookingid).to.be.a("number");
+        });
+
+        test("data yang tersimpan sama dengan yang dikirim", function(){
+          const booking = res.getBody().booking;
+          expect (booking.firstname).to.equal(bru.getVar("firstname"));
+          expect(booking.lastname).to.equal(bru.getVar("lastname"));
+          expect(booking.totalprice).to.equal(bru.getVar("totalprice"));
+          expect(booking.depositpaid).to.equal(true);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
