@@ -5,7 +5,10 @@ info:
 
 http:
   method: GET
-  url: ""
+  url: "{{baseURL}}/booking/2"
+  headers:
+    - name: Accept
+      value: application/json
   auth: inherit
 
 runtime:
@@ -15,8 +18,6 @@ runtime:
         test("status code harus 200", function () {
           expect(res.getStatus()).to.equal(200);
         });
-
-        test("")
 
 settings:
   encodeUrl: true
