@@ -106,12 +106,13 @@ bru run --env prod
 
 Observations found while testing. Each finding includes the expected and actual behavior.
 
-| # | Endpoint | Finding | Expected | Actual | Severity |
-|---|---|---|---|---|---|
-| 1 | `DELETE /booking/{id}` | Successful delete returns `201 Created` (documented behavior, but non-standard) | `200 OK` or `204 No Content` | `201 Created` | Low |
-| 2 | `PUT /booking/{id}` | No input validation on `firstname`: the literal text `{{updatedFirstName}}` (an unresolved template variable) was accepted and stored | Reject or sanitize invalid names | Accepted and stored as-is, `200 OK` | Low |
+| # | Endpoint | Finding | Expected | Actual | Severity | Report |
+|---|---|---|---|---|---|---|
+| 1 | `DELETE /booking/{id}` | Successful delete returns `201 Created` (documented behavior, but non-standard) | `200 OK` or `204 No Content` | `201 Created` | Low | [BR-001](bug-reports/BR-001-delete-returns-201-created.md) |
+| 2 | `PUT /booking/{id}` | No input validation on `firstname`: the literal text `{{updatedFirstName}}` (an unresolved template variable) was accepted and stored | `400 Bad Request` or sanitized value | `200 OK`, stored as-is | Low | [BR-002](bug-reports/BR-002-put-accepts-unresolved-template-as-firstname.md) |
+| 3 | `PUT /booking/{id}` | Invalid token is rejected as forbidden instead of unauthorized | `401 Unauthorized` | `403 Forbidden` | Low | [BR-003](bug-reports/BR-003-invalid-token-returns-403.md) |
 
-<!-- Add findings from Negative Tests here -->
+<!-- Add new findings here. Each finding gets the next BR number and a file in bug-reports/ -->
 
 ## Roadmap
 
