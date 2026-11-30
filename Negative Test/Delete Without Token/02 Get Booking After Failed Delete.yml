@@ -1,7 +1,7 @@
 info:
-  name: Get Booking After Failed Delete
+  name: 02 Get Booking After Failed Delete
   type: http
-  seq: 4
+  seq: 3
 
 http:
   method: GET

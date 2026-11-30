@@ -1,0 +1,7 @@
+info:
+  name: Invalid Token Update
+  type: folder
+  seq: 4
+
+request:
+  auth: inherit

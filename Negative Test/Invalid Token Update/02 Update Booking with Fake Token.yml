@@ -1,25 +1,25 @@
 info:
-  name: Update Booking with Wrong Token
+  name: 02 Update Booking with Fake Token
   type: http
-  seq: 5
+  seq: 2
 
 http:
   method: PUT
-  url: "{{baseURL}}/booking/1"
+  url: "{{baseURL}}/booking/2"
   headers:
     - name: Content-Type
       value: application/json
     - name: Accept
       value: application/json
     - name: Cookie
-      value: token=tokenpalsu1234
+      value: token=faketoken1234566
   body:
     type: json
     data: |-
       {
-        "firstname": "{{updatedFirstname}}",
-        "lastname": "{{lastname}}",
-        "totalprice": 500,
+        "firstname": "Hacker",
+        "lastname": "johndoe",
+        "totalprice": 1,
         "depositpaid":false,
         "bookingdates":{
         "checkin": "2026-12-10",
@@ -33,13 +33,9 @@ runtime:
   scripts:
     - type: tests
       code: |-
-        test("update tanpa token status code 403", function () {
-          expect(res.getStatus()).to.equal(403);
-        });
-
-        test("data setelah gagal update tidak berubah", function(){
-          const body = res.getBody();
-          expect(body)
+        //expected 401 Unauthorized, actual 403
+        test("status code harus 401", function(){
+          expect(res.getStatus()).to.equal(401);
         });
 
 settings:

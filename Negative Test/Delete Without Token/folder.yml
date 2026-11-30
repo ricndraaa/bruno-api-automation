@@ -1,0 +1,7 @@
+info:
+  name: Delete Without Token
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit

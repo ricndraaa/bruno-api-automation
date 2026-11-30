@@ -1,5 +1,5 @@
 info:
-  name: Delete without Token
+  name: 01 Delete without Token
   type: http
   seq: 3
 
